@@ -8,7 +8,7 @@ This repository is used to keep track of the latest and archived deployable vers
 
 ### Architecture
 
-### [PolarLM]([Pen-NineCat/PolarLM: Polar sprike Language model repository, including PolarLIF, PolarAttention and PolarEncoder.](https://github.com/Pen-NineCat/PolarLM))
+### [PolarLM](https://github.com/Pen-NineCat/PolarLM)
 
 - **Status** : Working
 - **Last merge architecture update** : Unknown
