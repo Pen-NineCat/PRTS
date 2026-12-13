@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" width="1120" height="320"
+     role="img" aria-labelledby="title description">
+  <title id="title">PRTS</title>
+  <desc id="description">Polarity-Recurrent Temporal Spiking Architecture</desc>
+  <defs>
+    <linearGradient id="background" x2="100%" y2="100%">
+      <stop stop-color="#0C1931"/>
+      <stop offset="1" stop-color="#060B17"/>
+    </linearGradient>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="190" cy="160" r="310">
+      <stop stop-color="#1765D4" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#1765D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="110" y1="216" x2="405" y2="216">
+      <stop stop-color="#2861F1"/>
+      <stop offset=".53" stop-color="#319FFC"/>
+      <stop offset="1" stop-color="#4DDAFF"/>
+    </linearGradient>
+    <linearGradient id="pulse">
+      <stop stop-color="#52D4FF"/>
+      <stop offset=".5" stop-color="#F2FAFF"/>
+      <stop offset="1" stop-color="#52D4FF"/>
+    </linearGradient>
+    <g id="arrow" stroke="url(#ring)">
+      <path d="M110 216 A152 152 0 0 1 400 211" stroke-width="21"/>
+      <path d="M369 203 L403 221 420 187" stroke-width="17"/>
+    </g>
+  </defs>
+
+  <rect width="1120" height="320" rx="24" fill="url(#background)"/>
+  <rect width="1120" height="320" rx="24" fill="url(#light)"/>
+  <g transform="translate(54 24) scale(.53125)" fill="none">
+    <use href="#arrow"/>
+    <use href="#arrow" transform="rotate(180 256 256)"/>
+    <path d="M68 256 H154 L201 166 311 346 358 256 H444" stroke="url(#pulse)" stroke-width="19"/>
+    <circle cx="256" cy="256" r="23" fill="#0E2344" stroke="#DAF6FF" stroke-width="10"/>
+    <circle cx="256" cy="256" r="8" fill="#65DCFF"/>
+  </g>
+  <path d="M358 84 V236" stroke="#344862"/>
+
+  <g fill="#EFF6FF" fill-rule="evenodd">
+    <!-- P -->
+    <path transform="translate(18 0)" d="M442 188 V90 Q442 84 448 84 H505 C530 84 543 97 543 119 C543 141 530 154 505 154
+             H467 Q464 154 464 157 V188 Q464 193 459 193 H447 Q442 193 442 188 Z
+             M464 106 V132 Q464 135 467 135 H503 Q521 135 521 119 Q521 103 503 103 H467 Q464 103 464 106 Z"/>
+    <!-- R -->
+    <path transform="translate(6 0)" d="M597 188 V90 Q597 84 603 84 H660 C685 84 698 97 698 119 Q698 143 674 150.3
+             Q670 151.4 673 155 L700.5 188 Q704.7 193 698 193 H683 Q679 193 676 189.4
+             L649 157 Q646 153 639 153 H622 Q619 153 619 156 V188 Q619 193 614 193 H602 Q597 193 597 188 Z
+             M619 106 V131 Q619 134 622 134 H658 Q676 134 676 119 Q676 103 658 103 H622 Q619 103 619 106 Z"/>
+    <!-- T -->
+    <path transform="translate(-6 0)" d="M747 89 Q747 84 752 84 H825 Q828 84 830 87 L839 99 Q841 102 843 99 L852 87 Q854 84 857 84
+             H869 Q874 84 874 89 V98 Q874 103 869 103 H866 Q863 103 861 106 L844 128 Q841 132 838 128
+             L821 106 Q819 103 816 103 H815 Q812 103 812 106 V188 Q812 193 807 193 H795 Q790 193 790 188
+             V106 Q790 103 787 103 H752 Q747 103 747 98 Z"/>
+    <!-- S -->
+    <path transform="translate(-18 0)" d="M1011 93.6 Q1015 96 1012.4 100 L1006.6 109 Q1004 113 1000 110.7 Q985 102 965 102
+             Q943 102 943 113 Q943 123 960 125 L987 128 Q1019 132 1019 160 Q1019 195 969 195
+             Q940 195 920 180 Q916 177 919 173 L926 164 Q929 160 933 163 Q949 175 971 175
+             Q997 175 997 162 Q997 152 980 150 L953 147 Q921 143 921 116 Q921 82 966 82 Q992 82 1011 93.6 Z"/>
+  </g>
+  <text x="730" y="236" text-anchor="middle" textLength="540" lengthAdjust="spacing"
+        font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17"
+        font-weight="600" letter-spacing="2" fill="#A4B6CF">POLARITY-RECURRENT TEMPORAL SPIKING ARCHITECTURE</text>
+</svg>

@@ -1,3 +1,5 @@
+![PRTS — Polarity-Recurrent Temporal Spiking Architecture](assets/prts-banner.svg)
+
 # Polarity-Recurrent Temporal Spiking Architecture(PRTSA).
 
 Welcome to PRTSA repository.
