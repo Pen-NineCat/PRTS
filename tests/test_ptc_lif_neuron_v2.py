@@ -20,7 +20,7 @@ def _logit(p: float) -> float:
 
 class PolarLIFV2Tests(unittest.TestCase):
     def test_v1_neuron_file_remains_frozen_and_untouched(self) -> None:
-        v1_path = Path(__file__).resolve().parents[1] / "ptc_lif" / "neuron.py"
+        v1_path = Path(__file__).resolve().parents[1] / "PolarLIF" / "ptc_lif" / "neuron.py"
         self.assertEqual(hashlib.sha256(v1_path.read_bytes()).hexdigest(), _FROZEN_V1_NEURON_SHA256)
 
     def test_persistent_subthreshold_dual_time_constants_across_silent_steps(self) -> None:

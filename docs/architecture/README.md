@@ -4,9 +4,9 @@ This directory collects design notes for the architecture packages in this repos
 
 | Architecture | Code | Design notes |
 |---|---|---|
-| PolarLIF / PTC-LIF | [`ptc_lif/`](../../ptc_lif) | [variant lineage](polarlif_variants.md), [v3 design](polarlif_v3.md) |
-| PolarAttention | [`polarattn/`](../../polarattn) | [v1 design](polarattn.md), [v2 design](polarattn_v2.md) |
-| PolarEncoder | [`polarenc/`](../../polarenc) | [PolarEnc design](polarenc.md) |
-| PolarRWKV-7 | [`polarrwkv/`](../../polarrwkv) | [PolarRWKV-7 design](polarrwkv7.md) |
+| PolarLIF / PTC-LIF | [`PolarLIF/`](../../PolarLIF) | [variant lineage](polarlif_variants.md), [v3 design](polarlif_v3.md) |
+| PolarAttention | [`PolarAttention/`](../../PolarAttention) | [v1 design](polarattn.md), [v2 design](polarattn_v2.md) |
+| PolarEncoder | [`PolarEncoder/`](../../PolarEncoder) | [PolarEnc design](polarenc.md) |
+| PolarRWKV-7 | [`PolarRWKV/`](../../PolarRWKV) | [PolarRWKV-7 design](polarrwkv7.md) |
 
 Study-specific experiment protocols, diagnostics and result notes live in the corresponding experiment repositories; the architecture packages retain the reference modules they depend on.

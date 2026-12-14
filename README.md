@@ -12,10 +12,10 @@ This repository contains the reference implementations of the PRTSA architecture
 
 | Architecture | Code | Design notes | Status |
 |---|---|---|---|
-| PolarLIF / PTC-LIF | [`ptc_lif/`](ptc_lif/) | [lineage](docs/architecture/polarlif_variants.md), [v3](docs/architecture/polarlif_v3.md) | Working |
-| PolarAttention | [`polarattn/`](polarattn/) | [v1](docs/architecture/polarattn.md), [v2](docs/architecture/polarattn_v2.md) | Working |
-| PolarEncoder | [`polarenc/`](polarenc/) | [design](docs/architecture/polarenc.md) | Working |
-| PolarRWKV-7 | [`polarrwkv/`](polarrwkv/) | [design](docs/architecture/polarrwkv7.md) | Working |
+| PolarLIF / PTC-LIF | [`PolarLIF/`](PolarLIF/) | [lineage](docs/architecture/polarlif_variants.md), [v3](docs/architecture/polarlif_v3.md) | Working |
+| PolarAttention | [`PolarAttention/`](PolarAttention/) | [v1](docs/architecture/polarattn.md), [v2](docs/architecture/polarattn_v2.md) | Working |
+| PolarEncoder | [`PolarEncoder/`](PolarEncoder/) | [design](docs/architecture/polarenc.md) | Working |
+| PolarRWKV-7 | [`PolarRWKV/`](PolarRWKV/) | [design](docs/architecture/polarrwkv7.md) | Working |
 
 ## Experiments
 
