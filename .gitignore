@@ -1,0 +1,45 @@
+# Python / local environment
+/.venv/
+/.venv-*/
+/venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+/.uv-cache/
+.ipynb_checkpoints/
+.coverage
+/htmlcov/
+/build/
+/dist/
+
+# Local editor and OS state
+/.vs/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Downloaded datasets and generated experiment output
+/data/
+/datasets/
+/checkpoints/
+/results/
+/runs/
+/outputs/
+/artifacts/
+/wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+**/data/
+**/results/

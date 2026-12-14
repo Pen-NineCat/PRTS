@@ -1,0 +1,27 @@
+[project]
+name = "prts"
+version = "0.1.0"
+description = "Polarity-Recurrent Temporal Spiking Architecture reference implementations"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "numpy==2.2.6",
+    "torch==2.14.1+cu132",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ptc_lif*", "polarattn*", "polarenc*", "polarrwkv*"]
+
+[tool.uv]
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu132" }
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
