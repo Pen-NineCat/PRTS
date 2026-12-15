@@ -53,7 +53,7 @@ Each architecture keeps its versions as sibling directories. A version directory
 - Description: Spiking polarity-aware RWKV architecture built on the generalized Delta-Rule 2D matrix state.
 - Experiment Repository: [PolarRWKV](https://github.com/Pen-NineCat/PolarRWKV)
 - Code: [`PolarRWKV/`](PolarRWKV/)
-- v1
+- v1 - Ice Cyan
   - Version Description: PolarRWKV-7 implementation with generalized Delta-Rule state, spiking quantization, and chunkwise WY recurrence.
   - Status: Working
 
