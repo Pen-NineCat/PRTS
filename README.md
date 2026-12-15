@@ -12,18 +12,49 @@ This repository contains the reference implementations of the PRTSA architecture
 
 Each architecture keeps its versions as sibling directories. A version directory contains its model code and the numerical operators it uses; older versions are not modified when a new version is added.
 
-| Architecture | Versions | Code | Design notes | Status |
-|---|---|---|---|---|
-| PolarLIF / PTC-LIF | v1, v2, v3 | [`PolarLIF/`](PolarLIF/) | [lineage](Docs/Architecture/polarlif_variants.md), [v3](Docs/Architecture/polarlif_v3.md) | Working |
-| PolarAttention | v1, v2 | [`PolarAttention/`](PolarAttention/) | [v1](Docs/Architecture/polarattn.md), [v2](Docs/Architecture/polarattn_v2.md) | Working |
-| PolarEncoder | v0 | [`PolarEncoder/`](PolarEncoder/) | [design](Docs/Architecture/polarenc.md) | Working |
-| PolarRWKV | v1 | [`PolarRWKV/`](PolarRWKV/) | [design](Docs/Architecture/polarrwkv7.md) | Working |
+### PolarLIF (PTC-LIF)
+
+- Description: Polarity-dependent time-constant leaky integrate-and-fire neuron.
+- Code: [`PolarLIF/`](PolarLIF/)
+- v1
+  - Version Description: Baseline PTC-LIF neuron with shared, event, and polarity-dependent decay variants.
+  - Status: Working
+- v2
+  - Version Description: Persistent dual-time-constant polarity-dependent LIF.
+  - Status: Working
+- v3
+  - Version Description: Full-support unit-area surrogate gradients with reset-free continuous-state LIF.
+  - Status: Working
+
+### PolarAttention
+
+- Description: Ternary and softmax-free attention.
+- Code: [`PolarAttention/`](PolarAttention/)
+- v1
+  - Version Description: Initial ternary attention and weight-mapping implementation.
+  - Status: Working
+- v2
+  - Version Description: Scale-invariant signed sparse attention operator.
+  - Status: Working
+
+### PolarEncoder
+
+- Description: Stateless multi-step ternary embedding encoder.
+- Code: [`PolarEncoder/`](PolarEncoder/)
+- v0
+  - Version Description: PolarEncoder operators and classification backbone.
+  - Status: Working
+
+### PolarRWKV
+
+- Description: Spiking polarity-aware RWKV architecture built on the generalized Delta-Rule 2D matrix state.
+- Experiment Repository: [PolarRWKV](https://github.com/Pen-NineCat/PolarRWKV)
+- Code: [`PolarRWKV/`](PolarRWKV/)
+- v1
+  - Version Description: PolarRWKV-7 implementation with generalized Delta-Rule state, spiking quantization, and chunkwise WY recurrence.
+  - Status: Working
 
 [`Common/`](Common/) contains version-independent support modules that do not define model behavior.
-
-## Experiments
-
-- [PolarRWKV](https://github.com/Pen-NineCat/PolarRWKV) — experiments for the PolarRWKV-7 architecture.
 
 ## Development
 
