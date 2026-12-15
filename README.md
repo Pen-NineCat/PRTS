@@ -15,6 +15,7 @@ Each architecture keeps its versions as sibling directories. A version directory
 ### PolarLIF (PTC-LIF)
 
 - Description: Polarity-dependent time-constant leaky integrate-and-fire neuron.
+- Experiment Repository: —
 - Code: [`PolarLIF/`](PolarLIF/)
 - v1
   - Version Description: Baseline PTC-LIF neuron with shared, event, and polarity-dependent decay variants.
@@ -29,6 +30,7 @@ Each architecture keeps its versions as sibling directories. A version directory
 ### PolarAttention
 
 - Description: Ternary and softmax-free attention.
+- Experiment Repository: —
 - Code: [`PolarAttention/`](PolarAttention/)
 - v1
   - Version Description: Initial ternary attention and weight-mapping implementation.
@@ -40,6 +42,7 @@ Each architecture keeps its versions as sibling directories. A version directory
 ### PolarEncoder
 
 - Description: Stateless multi-step ternary embedding encoder.
+- Experiment Repository: —
 - Code: [`PolarEncoder/`](PolarEncoder/)
 - v0
   - Version Description: PolarEncoder operators and classification backbone.
