@@ -10,7 +10,7 @@ This repository contains the reference implementations of the PRTSA architecture
 
 ## Architectures
 
-Each architecture keeps its versions as sibling directories. A version directory contains its model code and the numerical operators it uses; older versions are not modified when a new version is added.
+Each architecture keeps its versions as sibling directories. A new version can reuse frozen operators from an earlier version. Earlier versions remain unchanged.
 
 ### PolarLIF (PTC-LIF)
 
@@ -56,6 +56,7 @@ Each architecture keeps its versions as sibling directories. A version directory
 - v1 - Ice Cyan
   - Version Description: PolarRWKV-7 implementation with generalized Delta-Rule state, spiking quantization, and chunkwise WY recurrence.
   - Status: Working
+- [v2](PolarRWKV/v2/) adds the [T4 and K4_budget presets](Docs/Architecture/polarrwkv7_v2.md) with configurable firing-rate targets at each quantization site.
 
 [`Common/`](Common/) contains version-independent support modules that do not define model behavior.
 
