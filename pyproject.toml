@@ -12,9 +12,9 @@ dependencies = [
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["ptc_lif", "polarattn", "polarenc", "polarrwkv"]
-package-dir = { ptc_lif = "PolarLIF/ptc_lif", polarattn = "PolarAttention/polarattn", polarenc = "PolarEncoder/polarenc", polarrwkv = "PolarRWKV/polarrwkv" }
+[tool.setuptools.packages.find]
+include = ["PolarLIF*", "PolarAttention*", "PolarEncoder*", "PolarRWKV*", "Common*"]
+namespaces = false
 
 [tool.uv]
 environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]

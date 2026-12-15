@@ -10,12 +10,16 @@ This repository contains the reference implementations of the PRTSA architecture
 
 ## Architectures
 
-| Architecture | Code | Design notes | Status |
-|---|---|---|---|
-| PolarLIF / PTC-LIF | [`PolarLIF/`](PolarLIF/) | [lineage](docs/architecture/polarlif_variants.md), [v3](docs/architecture/polarlif_v3.md) | Working |
-| PolarAttention | [`PolarAttention/`](PolarAttention/) | [v1](docs/architecture/polarattn.md), [v2](docs/architecture/polarattn_v2.md) | Working |
-| PolarEncoder | [`PolarEncoder/`](PolarEncoder/) | [design](docs/architecture/polarenc.md) | Working |
-| PolarRWKV-7 | [`PolarRWKV/`](PolarRWKV/) | [design](docs/architecture/polarrwkv7.md) | Working |
+Each architecture keeps its versions as sibling directories. A version directory contains its model code and the numerical operators it uses; older versions are not modified when a new version is added.
+
+| Architecture | Versions | Code | Design notes | Status |
+|---|---|---|---|---|
+| PolarLIF / PTC-LIF | v1, v2, v3 | [`PolarLIF/`](PolarLIF/) | [lineage](Docs/Architecture/polarlif_variants.md), [v3](Docs/Architecture/polarlif_v3.md) | Working |
+| PolarAttention | v1, v2 | [`PolarAttention/`](PolarAttention/) | [v1](Docs/Architecture/polarattn.md), [v2](Docs/Architecture/polarattn_v2.md) | Working |
+| PolarEncoder | v0 | [`PolarEncoder/`](PolarEncoder/) | [design](Docs/Architecture/polarenc.md) | Working |
+| PolarRWKV | v7 | [`PolarRWKV/`](PolarRWKV/) | [design](Docs/Architecture/polarrwkv7.md) | Working |
+
+[`Common/`](Common/) contains version-independent support modules that do not define model behavior.
 
 ## Experiments
 
@@ -23,11 +27,11 @@ This repository contains the reference implementations of the PRTSA architecture
 
 ## Development
 
-The current implementations live on the default branch. Fixed versions are identified by Git commits and tags; experiment repositories record the PRTS commit they used.
+Versioned implementations live on the default branch. Fixed whole-repository snapshots are identified by Git commits and tags; experiment repositories record the PRTS commit they used.
 
 ```powershell
 uv sync --locked --offline --no-python-downloads
-uv run --locked python -m unittest discover -s tests
+uv run --locked python -m unittest discover -s Tests
 ```
 
 ## License
