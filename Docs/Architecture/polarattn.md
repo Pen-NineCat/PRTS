@@ -1,14 +1,14 @@
 # PolarAttn 详细设计：先拆 Q/K 极性，再比较权重映射
 
-> 设计 v0.1 的 PA0 参考算子及分类骨干已实现；稳定 API 和合成验收见[交接](../Handoff/Current.md)与[验收记录](../Results/PA0_E0_合成验收.md)。实验顺序见[阶段导航](../阶段实验方案.md)；[PA1/PA2](../Plans/PA0-2_注意力冻结实验方案.md)待冻结与实施。
+> 设计 v0.1 的 PA0 参考算子及分类骨干已实现；稳定 API 和合成验收见交接与验收记录。实验顺序见阶段导航；PA1/PA2待冻结与实施。
 
 ## 1. 问题边界
 
-[备忘录 §3.1、§5.2、§5.4](../../../备忘录.md#52-polarattnpolarattention空)提出两个尚未分开的问题：Q/K 的异号乘积有无贡献？在同一语言骨干上，行质量控制与最大差竞争哪种更合适？先固定嵌入／块后量化、V、残差、FFN、读出和时间结构；正交改变 **Q/K 码型**与**分数到权重的映射**。单独打开嵌入、Q/K 或块后量化的选址问题留给后续矩阵。
+备忘录 §3.1、§5.2、§5.4提出两个尚未分开的问题：Q/K 的异号乘积有无贡献？在同一语言骨干上，行质量控制与最大差竞争哪种更合适？先固定嵌入／块后量化、V、残差、FFN、读出和时间结构；正交改变 **Q/K 码型**与**分数到权重的映射**。单独打开嵌入、Q/K 或块后量化的选址问题留给后续矩阵。
 
 - [BSA 正式论文页](https://proceedings.neurips.cc/paper_files/paper/2025/hash/9316cfcb0a81e53a1f35b4353f115571-Abstract-Conference.html)支持三值乘积与移位近似的研究动机；本次该页可读，出版社 PDF 路线超时、OpenReview PDF 返回 403，未核实原文的非负化、舍入与反传细节。这里的 `pow2_l1` 是项目自定的保号规则，**不叫 Shiftmax 复现**。
 - [SpikingLM 原文 §3、式 (9)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/liang26ae/liang26ae.pdf)对二值共激活分数用 $\gamma_t 2^{A-\max(A)-1}$。指数里的减最大值固定峰值，并以指数差抑制其他项；不是直接拿 $\max(A)$ 除分数。`max_gap2` 固定 $\gamma_t=1$，不引入 DAS，另在有符号码上检验迁移；不声称复现整网、硬件或能效。
-- [PolarEnc 的 PE2／PE3](../../../PolarEncoder/Docs/Results/PE2_PE3_SST2_正式结果.md)重训主对比均未定，码型重放改变预测；它的 `deep` 在注意力／FFN **之后**。[PE9 外评](../../../PolarEncoder/Docs/Results/PE9_ED_冻结解冻外部结果.md#4-活动率为何没有过预设门槛)也未确立同活动率补偿或等效。这些结果指导对照设计，不是 Q/K 符号收益的证据。
+- PolarEnc 的 PE2／PE3重训主对比均未定，码型重放改变预测；它的 `deep` 在注意力／FFN **之后**。PE9 外评也未确立同活动率补偿或等效。这些结果指导对照设计，不是 Q/K 符号收益的证据。
 
 ## 2. 张量、骨干与接口
 
@@ -29,7 +29,7 @@ PAClassifier.calibrate(ids_cpu, mask_cpu, batch_size=64)
 PAClassifier.optimizer_groups()
 ```
 
-可用统一 `Linear(d,3d)`，依 `Q,K,V` 固定次序拆；Q/K 量化阈值各 $T\times H$，V 不量化，Q/K/V 与 $W_o$ 跨槽共享、均有偏置。`causal` 不增参数。掩码 `bool[B,L]`，`True` 有效，严查 shape、dtype、device 和有限值（包括输入的 PAD），输入样本无有效 token 时拒绝；数据端空文本映成一个有效 `<unk>`。位置编码只在 embedding 加一次。算子、骨干、校准、统计与训练／评估入口分离；分类器兼容 [PolarEnc 的训练契约](../../../PolarEncoder/Docs/Handoff/Current.md#稳定接口)，但不继承或修改私有 `_TransformerBlock`。可以只读复用公开 `PolarEncoder.encode`、`quantize`、`prepare()` 和经独立冒烟验证的训练机制；`encode(..., diagnostics=True)` 的统计已脱梯度，作为接口对齐或推理入口用。可训练适配器应按同结构持有槽投影，调用公开 `quantize(U, ...)` 取得独立可微的 `(S,F)`，不借 PE 私有量化器凑正则。分类训练器若复用 PE 的单元 runner（实验基础设施），本地 `Job` 提供 `model(vocab_size)`、`seed/batch_size/epochs/regularizer`，独立 PA 编排层补矩阵和授权；因果 LM 的逐 token 损失与账本不使用这个分类循环。PA 自有模型工厂、阶段门与输出，绑定实际复用文件哈希，不把 PE checkpoint 装进 PA 骨干冒充同起点。
+可用统一 `Linear(d,3d)`，依 `Q,K,V` 固定次序拆；Q/K 量化阈值各 $T\times H$，V 不量化，Q/K/V 与 $W_o$ 跨槽共享、均有偏置。`causal` 不增参数。掩码 `bool[B,L]`，`True` 有效，严查 shape、dtype、device 和有限值（包括输入的 PAD），输入样本无有效 token 时拒绝；数据端空文本映成一个有效 `<unk>`。位置编码只在 embedding 加一次。算子、骨干、校准、统计与训练／评估入口分离；分类器兼容 PolarEnc 的训练契约，但不继承或修改私有 `_TransformerBlock`。可以只读复用公开 `PolarEncoder.encode`、`quantize`、`prepare()` 和经独立冒烟验证的训练机制；`encode(..., diagnostics=True)` 的统计已脱梯度，作为接口对齐或推理入口用。可训练适配器应按同结构持有槽投影，调用公开 `quantize(U, ...)` 取得独立可微的 `(S,F)`，不借 PE 私有量化器凑正则。分类训练器若复用 PE 的单元 runner（实验基础设施），本地 `Job` 提供 `model(vocab_size)`、`seed/batch_size/epochs/regularizer`，独立 PA 编排层补矩阵和授权；因果 LM 的逐 token 损失与账本不使用这个分类循环。PA 自有模型工厂、阶段门与输出，绑定实际复用文件哈希，不把 PE checkpoint 装进 PA 骨干冒充同起点。
 
 ## 3. 三种 Q/K 码与梯度
 
