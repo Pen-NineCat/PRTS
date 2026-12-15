@@ -1,0 +1,23 @@
+# Normalize text in Git, including docs, source and lockfiles.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Do not apply text normalization or line-based diffs to binary artifacts.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.npy binary
+*.npz binary
+*.h5 binary
+*.hdf5 binary
+*.gz binary
+*.zip binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.safetensors binary
