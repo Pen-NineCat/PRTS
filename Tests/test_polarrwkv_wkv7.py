@@ -6,7 +6,7 @@ import unittest
 
 import torch
 
-from PolarRWKV.v7.wkv7 import unit_norm_vec, wkv7_recurrence
+from PolarRWKV.v1.wkv7 import unit_norm_vec, wkv7_recurrence
 
 
 class TestWKV7Math(unittest.TestCase):
@@ -263,7 +263,7 @@ class TestWKV7Math(unittest.TestCase):
                     torch.testing.assert_close(t1.grad, t2.grad, atol=8e-5, rtol=2e-4)
 
     def test_vectorized_mstep_surrogate_and_fast_rate_loss_match_reference(self) -> None:
-        from PolarRWKV.v7.quantizer import (
+        from PolarRWKV.v1.quantizer import (
             PolarSpikeQuantizer,
             _MultiBinarySpikeAndEventV3,
             _MultiSignedSpikeAndEventV3,

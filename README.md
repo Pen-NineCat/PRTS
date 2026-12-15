@@ -17,7 +17,7 @@ Each architecture keeps its versions as sibling directories. A version directory
 | PolarLIF / PTC-LIF | v1, v2, v3 | [`PolarLIF/`](PolarLIF/) | [lineage](Docs/Architecture/polarlif_variants.md), [v3](Docs/Architecture/polarlif_v3.md) | Working |
 | PolarAttention | v1, v2 | [`PolarAttention/`](PolarAttention/) | [v1](Docs/Architecture/polarattn.md), [v2](Docs/Architecture/polarattn_v2.md) | Working |
 | PolarEncoder | v0 | [`PolarEncoder/`](PolarEncoder/) | [design](Docs/Architecture/polarenc.md) | Working |
-| PolarRWKV | v7 | [`PolarRWKV/`](PolarRWKV/) | [design](Docs/Architecture/polarrwkv7.md) | Working |
+| PolarRWKV | v1 | [`PolarRWKV/`](PolarRWKV/) | [design](Docs/Architecture/polarrwkv7.md) | Working |
 
 [`Common/`](Common/) contains version-independent support modules that do not define model behavior.
 
