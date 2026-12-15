@@ -12,6 +12,8 @@ This repository contains the reference implementations of the PRTSA architecture
 
 Each architecture keeps its versions as sibling directories. A version directory contains its model code and the numerical operators it uses; older versions are not modified when a new version is added.
 
+> Entries marked **Status: Working** are currently available on the [feat/architecture-code](https://github.com/Pen-NineCat/PRTS/tree/feat/architecture-code) branch.
+
 ### PolarLIF (PTC-LIF)
 
 - Description: Polarity-dependent time-constant leaky integrate-and-fire neuron.
