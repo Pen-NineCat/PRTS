@@ -73,6 +73,6 @@ uv run --locked python -m unittest discover -s Tests
 
 ## License
 
-This repository is under [MIT](LICENSE.txt) license.
+This repository is under [Apache-2.0](LICENSE.txt) license.
 
 See the [THIRD_PARTY_NOTICE](THIRD_PARTY_NOTICE.txt) for the full license text and attributions.
